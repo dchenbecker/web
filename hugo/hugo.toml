@@ -1,0 +1,32 @@
+baseURL = 'https://frescobaldi.org/'
+languageCode = 'en-us'
+title = 'Frescobaldi: Edit LilyPond sheet music with ease!'
+# Add menu items for each top-level section (https://gohugo.io/content-management/menus/#define-automatically)
+sectionPagesMenu = 'main'
+
+# Default to using last file modified time for the .Date property
+[frontmatter]
+date = [':fileModTime', ':default' ]
+
+# Allow HTML shortcodes
+[markup.goldmark.renderer]
+unsafe = true
+
+# Language support
+defaultContentLanguage = 'en'
+defaultContentLanguageInSubdir = false
+disableDefaultLanguageRedirect = false
+disableLanguages = []
+
+[languages]
+  [languages.en]
+    weight = 1
+    languageName = "English"
+    [languages.en.params]
+      availLang = "Translations"
+  [languages.nl]
+    weight = 2
+    languageName = "Nederlands"
+    [languages.nl.params]
+      availLang = "Vertalingen"
+

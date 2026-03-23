@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>{{ .Site.Title }}</title>
+  </head>
+  <body>
+
+    <div id="sidebar">
+      <ul>
+      {{- range site.Menus.main }}
+      <li><a {{ with .Params.class -}} class="{{ . }}" {{ end -}} href="{{ .URL }}">
+        {{ .Name }}
+      </a></li>
+      {{- end }}
+      </ul>
+    </div>
+    
+    {{ .Content }}
+
+    <div class="translations">
+      {{ .Param "availLang" }}
+      {{ with .AllTranslations }}
+      <ul>
+        {{ range . }}
+        <li><a href="{{ .RelPermalink }}">{{ .Language.LanguageName }}</a></li>
+        {{ end }}
+      </ul>
+      {{ end }}
+    </div>
+
+    <p>Last Modified: {{ .Date | time.Format ":date_medium" }}</p>
+  </body>
+</html>
